@@ -6,7 +6,7 @@
     <parent>
         <groupId>su.nightexpress.dungeonarena</groupId>
         <artifactId>AdvancedDungeonArena</artifactId>
-        <version>8.5.0</version>
+        <version>8.5.1</version>
     </parent>
 
     <artifactId>MC_1_21_10</artifactId>
@@ -34,7 +34,7 @@
         <dependency>
             <groupId>su.nightexpress.dungeonarena</groupId>
             <artifactId>NMS</artifactId>
-            <version>8.5.0</version>
+            <version>8.5.1</version>
         </dependency>
     </dependencies>
 
@@ -77,7 +77,27 @@
                     </execution>
                 </executions>
             </plugin>
-        </plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
     </build>
 
 </project>
